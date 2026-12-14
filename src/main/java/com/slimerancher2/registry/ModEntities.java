@@ -8,7 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
@@ -20,7 +20,7 @@ public class ModEntities {
 
     public static void register() {
         for (SlimeSpecies species : SlimeSpecies.values()) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SlimeRancher2Mod.MOD_ID, species.getId() + "_slime");
+            Identifier id = Identifier.fromNamespaceAndPath(SlimeRancher2Mod.MOD_ID, species.getId() + "_slime");
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
             MobCategory category = species == SlimeSpecies.TARR ? MobCategory.MONSTER : MobCategory.CREATURE;
             EntityType<SlimeRancherEntity> type = Registry.register(

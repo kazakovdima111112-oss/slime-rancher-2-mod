@@ -6,11 +6,11 @@ import com.slimerancher2.entity.SlimeRancherEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class SlimeRancherRenderer extends MobRenderer<SlimeRancherEntity, SlimeRancherRenderState, SlimeRancherModel> {
     public static final ModelLayerLocation SLIME_LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(SlimeRancher2Mod.MOD_ID, "slime_rancher"), "main");
+            Identifier.fromNamespaceAndPath(SlimeRancher2Mod.MOD_ID, "slime_rancher"), "main");
 
     public SlimeRancherRenderer(EntityRendererProvider.Context context) {
         super(context, new SlimeRancherModel(context.bakeLayer(SLIME_LAYER)), 0.45f);
@@ -37,8 +37,8 @@ public class SlimeRancherRenderer extends MobRenderer<SlimeRancherEntity, SlimeR
     }
 
     @Override
-    public ResourceLocation getTextureLocation(SlimeRancherRenderState state) {
-        return ResourceLocation.fromNamespaceAndPath(
+    public Identifier getTextureLocation(SlimeRancherRenderState state) {
+        return Identifier.fromNamespaceAndPath(
                 SlimeRancher2Mod.MOD_ID,
                 "textures/entity/slime/" + state.species.getId() + ".png"
         );

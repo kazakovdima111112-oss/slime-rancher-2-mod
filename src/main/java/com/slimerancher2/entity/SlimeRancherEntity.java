@@ -4,12 +4,14 @@ import com.slimerancher2.registry.ModEntities;
 import com.slimerancher2.registry.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
@@ -79,7 +81,7 @@ public class SlimeRancherEntity extends PathfinderMob {
             this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.25, false));
             this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SlimeRancherEntity.class, true,
-                    target -> target instanceof SlimeRancherEntity s && s.getSpecies() != SlimeSpecies.TARR));
+                    (target, targetLevel) -> target instanceof SlimeRancherEntity s && s.getSpecies() != SlimeSpecies.TARR));
         } else if (this.species == SlimeSpecies.GOLD) {
             this.goalSelector.addGoal(1, new PanicGoal(this, 1.6));
         }
@@ -158,7 +160,7 @@ public class SlimeRancherEntity extends PathfinderMob {
         List<ItemEntity> nearby = this.level().getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(1.4));
         for (ItemEntity itemEntity : nearby) {
             ItemStack stack = itemEntity.getItem();
-            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            Identifier itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (!itemId.getNamespace().equals("slimerancher2")) continue;
             String path = itemId.getPath();
 
@@ -175,9 +177,9 @@ public class SlimeRancherEntity extends PathfinderMob {
                         // Transform into The Tarr!
                         stack.shrink(1);
                         if (this.level() instanceof ServerLevel serverLevel) {
-                            SlimeRancherEntity tarr = ModEntities.SLIME_ENTITIES.get(SlimeSpecies.TARR).create(serverLevel);
+                            SlimeRancherEntity tarr = ModEntities.SLIME_ENTITIES.get(SlimeSpecies.TARR).create(serverLevel, EntitySpawnReason.CONVERSION);
                             if (tarr != null) {
-                                tarr.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+                                tarr.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
                                 serverLevel.addFreshEntity(tarr);
                             }
                             serverLevel.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.5, this.getZ(), 15, 0.3, 0.3, 0.3, 0.05);
@@ -226,16 +228,17 @@ public class SlimeRancherEntity extends PathfinderMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putString("LargoSpecies", getLargoSpeciesId());
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putString("LargoSpecies", getLargoSpeciesId());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        if (tag.contains("LargoSpecies")) {
-            this.entityData.set(DATA_LARGO_SPECIES, tag.getString("LargoSpecies"));
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        String largo = input.getStringOr("LargoSpecies", "");
+        if (!largo.isEmpty()) {
+            this.entityData.set(DATA_LARGO_SPECIES, largo);
             this.refreshDimensions();
         }
     }

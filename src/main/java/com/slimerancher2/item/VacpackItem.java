@@ -50,7 +50,7 @@ public class VacpackItem extends Item {
             target.setDeltaMovement(pull);
             if (!level.isClientSide() && target instanceof ItemEntity itemEntity && target.distanceTo(player) < 2.2) {
                 if (player.getInventory().add(itemEntity.getItem())) {
-                    player.displayClientMessage(Component.translatable("message.slimerancher2.vacpack.sucked", itemEntity.getItem().getHoverName()), true);
+                    player.sendSystemMessage(Component.translatable("message.slimerancher2.vacpack.sucked", itemEntity.getItem().getHoverName()));
                     itemEntity.discard();
                 }
             }

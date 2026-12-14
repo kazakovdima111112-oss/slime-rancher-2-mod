@@ -5,7 +5,7 @@ import com.slimerancher2.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -23,19 +23,19 @@ public class PlortMarketBlock extends Block {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (id.getNamespace().equals("slimerancher2") && id.getPath().endsWith("_plort")) {
             if (!level.isClientSide()) {
                 SlimeSpecies species = SlimeSpecies.byId(id.getPath().replace("_plort", ""));
                 int count = stack.getCount();
                 // Daily market multiplier (0.85x to 1.25x based on world day)
-                long day = level.getDayTime() / 24000L;
+                long day = level.getGameTime() / 24000L;
                 double mult = 0.85 + (((day * 31 + species.ordinal() * 17) % 40) / 100.0);
                 int totalNewbucks = Math.max(1, (int) Math.round(species.getBasePlortValue() * mult * count));
                 int coins = Math.max(1, totalNewbucks / 10);
                 stack.shrink(count);
                 player.getInventory().add(new ItemStack(ModItems.NEWBUCK_COIN, coins));
-                player.displayClientMessage(Component.translatable("message.slimerancher2.market.sold", count, totalNewbucks), true);
+                player.sendSystemMessage(Component.translatable("message.slimerancher2.market.sold", count, totalNewbucks));
                 player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f, 1.2f);
             }
             return InteractionResult.SUCCESS;
