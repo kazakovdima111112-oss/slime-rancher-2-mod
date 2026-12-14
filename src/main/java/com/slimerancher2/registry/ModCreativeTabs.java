@@ -15,7 +15,7 @@ public class ModCreativeTabs {
         MAIN_TAB = Registry.register(
                 BuiltInRegistries.CREATIVE_MODE_TAB,
                 Identifier.fromNamespaceAndPath(SlimeRancher2Mod.MOD_ID, "main"),
-                CreativeModeTab.builder()
+               CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                         .title(Component.translatable("itemGroup.slimerancher2.main"))
                         .icon(() -> new ItemStack(ModItems.VACPACK))
                         .displayItems((ctx, entries) -> {
