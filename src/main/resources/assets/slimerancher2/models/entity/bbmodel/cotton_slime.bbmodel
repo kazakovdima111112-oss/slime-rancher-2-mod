@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "cotton_slime",
+  "model_identifier": "slimerancher2:cotton_slime",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "core_body",
+      "from": [
+        3,
+        0.5,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "faces": {}
+    },
+    {
+      "name": "upper_dome",
+      "from": [
+        4,
+        9.0,
+        4
+      ],
+      "to": [
+        12,
+        10.5,
+        12
+      ],
+      "faces": {}
+    },
+    {
+      "name": "lower_squish",
+      "from": [
+        3.5,
+        0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        1.0,
+        12.5
+      ],
+      "faces": {}
+    },
+    {
+      "name": "front_cheek",
+      "from": [
+        4,
+        1.5,
+        2.5
+      ],
+      "to": [
+        12,
+        8.5,
+        3.2
+      ],
+      "faces": {}
+    },
+    {
+      "name": "left_bunny_ear",
+      "from": [
+        4,
+        10,
+        7
+      ],
+      "to": [
+        6.5,
+        16.5,
+        9
+      ],
+      "rotation": [
+        10,
+        0,
+        -12
+      ],
+      "faces": {}
+    },
+    {
+      "name": "right_bunny_ear",
+      "from": [
+        9.5,
+        10,
+        7
+      ],
+      "to": [
+        12,
+        16.5,
+        9
+      ],
+      "rotation": [
+        10,
+        0,
+        12
+      ],
+      "faces": {}
+    },
+    {
+      "name": "cotton_tail",
+      "from": [
+        6,
+        1.5,
+        12.5
+      ],
+      "to": [
+        10,
+        5.5,
+        15.5
+      ],
+      "faces": {}
+    }
+  ]
+}

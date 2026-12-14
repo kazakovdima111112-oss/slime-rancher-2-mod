@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "slimerancher2",
+  "version": "${version}",
+  "name": "Slime Rancher 2: Rainbow Island",
+  "description": "Adds all 26 Slime Rancher 2 slimes with game-accurate 3D models, animations, all 6 biomes, Vacpack, Largo/Tarr mechanics, Plort Market, and Slimepedia for Minecraft 26.3.",
+  "authors": [
+    "SlimeRancher2ModTeam"
+  ],
+  "license": "MIT",
+  "icon": "assets/slimerancher2/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.slimerancher2.SlimeRancher2Mod"
+    ],
+    "client": [
+      "com.slimerancher2.client.SlimeRancher2Client"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

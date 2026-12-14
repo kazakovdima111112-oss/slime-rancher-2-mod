@@ -1,0 +1,75 @@
+{
+  "has_precipitation": true,
+  "temperature": 1.8,
+  "downfall": 0.1,
+  "effects": {
+    "sky_color": 3606039,
+    "fog_color": 6947855,
+    "water_color": 16733184,
+    "water_fog_color": 16733184,
+    "grass_color": 13264642,
+    "foliage_color": 10166822
+  },
+  "spawners": {
+    "creature": [
+      {
+        "type": "slimerancher2:rock_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:batty_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:ringtail_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:boom_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:crystal_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:fire_slime",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 4
+      },
+      {
+        "type": "slimerancher2:gold_slime",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "monster": [
+      {
+        "type": "slimerancher2:tarr_slime",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:canyon"
+  ],
+  "features": []
+}

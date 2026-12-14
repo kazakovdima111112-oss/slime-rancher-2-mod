@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "modded_entity",
+    "box_uv": true
+  },
+  "name": "tabby_slime",
+  "model_identifier": "slimerancher2:tabby_slime",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "core_body",
+      "from": [
+        3,
+        0.5,
+        3
+      ],
+      "to": [
+        13,
+        9.5,
+        13
+      ],
+      "faces": {}
+    },
+    {
+      "name": "upper_dome",
+      "from": [
+        4,
+        9.0,
+        4
+      ],
+      "to": [
+        12,
+        10.5,
+        12
+      ],
+      "faces": {}
+    },
+    {
+      "name": "lower_squish",
+      "from": [
+        3.5,
+        0,
+        3.5
+      ],
+      "to": [
+        12.5,
+        1.0,
+        12.5
+      ],
+      "faces": {}
+    },
+    {
+      "name": "front_cheek",
+      "from": [
+        4,
+        1.5,
+        2.5
+      ],
+      "to": [
+        12,
+        8.5,
+        3.2
+      ],
+      "faces": {}
+    },
+    {
+      "name": "left_cat_ear",
+      "from": [
+        3.5,
+        9.5,
+        6.5
+      ],
+      "to": [
+        6.5,
+        13,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        -15
+      ],
+      "faces": {}
+    },
+    {
+      "name": "right_cat_ear",
+      "from": [
+        9.5,
+        9.5,
+        6.5
+      ],
+      "to": [
+        12.5,
+        13,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "faces": {}
+    },
+    {
+      "name": "cat_tail",
+      "from": [
+        7,
+        2,
+        13
+      ],
+      "to": [
+        9,
+        4,
+        18
+      ],
+      "rotation": [
+        25,
+        0,
+        0
+      ],
+      "faces": {}
+    }
+  ]
+}
